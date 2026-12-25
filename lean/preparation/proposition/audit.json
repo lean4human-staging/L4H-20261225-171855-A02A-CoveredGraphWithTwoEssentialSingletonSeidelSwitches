@@ -1,0 +1,25 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "A diagonal pair is on the same side of every cut, so the formula creates no loop. Empty and full switch sets leave the graph unchanged. A nonedge cannot certify pairing even if switching its two endpoints is an identity switch. Zero or one vertex cannot satisfy the distinctness requirement.",
+      "clause": "two-essential-singletons",
+      "conclusion": "A vertex has a partner precisely when it is incident to an edge of P. Thus negating the partner predicate means it is isolated in P. Two distinct isolated vertices are equivalent to cardinality at least two for U. Global coverage then forces the corresponding singleton switches without counting vertices that are also paired.",
+      "definitions": "Equal membership of the endpoints retains adjacency, and unequal membership negates it. For all i and j this switched relation is equivalent to adjacency of their images under a bijection. This is an isomorphism from the switched graph to the original, with no requirement that the permutation fix a vertex.",
+      "dependencies": "Any finite simple graph can be labeled by Fin n. Relabeling preserves the cut and conjugates its witnessing permutation, preserving both singleton and edge switches. The target needs only Mathlib graph adjacency, set membership and permutations. No prior result on the existence of a witness is assumed.",
+      "hypotheses": "Original adjacency is required before testing the two-element switch. Irreflexivity excludes self-partners, and symmetry makes either endpoint eligible. The coverage disjunction is inclusive. Neither regularity, restricted degree sets, odd order nor an enumeration limit is a hypothesis.",
+      "nonvacuity": "The complete graph on two vertices is covered by switching both endpoints and has empty U. The one-vertex graph is covered by its singleton and has a one-element U. The edgeless graph on two vertices has two unpaired vertices but fails coverage. Each conjunct therefore has a separate role.",
+      "quantifiers": "Choose a natural number and one simple graph. For each tested switch set one permutation must work simultaneously for all ordered vertex pairs. The partner may depend on the vertex. Coverage ranges over all vertices, and the two distinct existential witnesses belong to the same graph.",
+      "scope_and_credit": "Haobo Ma and Wenlin Zhang state the existence part of the second question on page 5. Gervacio's fixing question, the construction with one essential singleton and the computations through order nine provide context. The conditional classification of the induced graph is separate. This review attributes the question and makes no claim to a solution or to worldwide priority.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "54627539d77220123bad3995785c8a5b361946a71ad549bbd11c9129013b98fb",
+  "repository": "lean4human-staging/L4H-20261225-171855-A02A-CoveredGraphWithTwoEssentialSingletonSeidelSwitches",
+  "reviewer_operation": "site-review-dCgLe-0eSCtcvJUZzABx-rud3qeYjkEjFjelG96G66U",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I compared the original definitions on page 1 and the second question on page 5, lines 308 to 313 of the TeX source at 4e4039f4bfe69e8259d9d6d9a9ebb7a4e295e234, with both language versions and the complete Lean proposition. The single clause contains coverage, the definition of U and the lower bound. The preceding assumptions supply the graph, switch, isomorphism and original-edge conditions. Each has a corresponding binder or predicate in the same fragment. Two distinct isolated vertices of the auxiliary graph express precisely the requested cardinality bound. The separate fixing question and the conditional classification of the induced graph on U are outside this request. The audit establishes correspondence only.",
+  "source_digest": "0fd2c8080123c9d68d8e609b57200b1dfe61254cc9ff4ddcd9500da591e68ae9",
+  "target_id": "proposition"
+}
