@@ -1,0 +1,76 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Call $G$ covered if every vertex $v$ is paired or $\\{v\\}$ is an identity switch. Let $U(G)$ be the set of vertices that are not paired. Does there exist a covered graph with $|U(G)|\\ge 2$?",
+      "id": "two-essential-singletons",
+      "lean_fragment": "∃ (n : ℕ) (G : SimpleGraph (Fin n)),\n    let iss := fun (S : Set (Fin n)) =>\n      ∃ p : Equiv.Perm (Fin n), ∀ i j : Fin n,\n        G.Adj (p i) (p j) ↔\n          (((i ∈ S ↔ j ∈ S) ∧ G.Adj i j) ∨\n           (¬ (i ∈ S ↔ j ∈ S) ∧ ¬ G.Adj i j))\n    let paired := fun x => ∃ y, G.Adj x y ∧ iss {x, y}\n    (∀ x, iss {x} ∨ paired x) ∧\n    ∃ u v, u ≠ v ∧ ¬ paired u ∧ ¬ paired v",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-c8412bb5bf57c2f21e0a9a756500e979973a3591",
+  "reading": {
+    "en": {
+      "contribution": "The formulation tests whether each vertex lies on an original edge whose endpoints form an identity switch. In a covered graph, the vertices failing that test are exactly the ones that require singleton switches. The question asks for two distinct such vertices, with no bound on the order.",
+      "credit": "Haobo Ma and Wenlin Zhang ask this existence question on page 5 of Essential singleton Seidel switches and a construction from arbitrary graphs. They credit Gervacio with the question about fixing a vertex. Their construction gives one essential singleton, and their catalogues through order nine give no instance with two.",
+      "motivation": "A vertex can belong to a singleton identity switch and still have an edge that covers it. Can two different vertices in one covered graph both have to rely on their singleton switches?",
+      "statement": "Call $G$ covered if every vertex $v$ is paired or $\\{v\\}$ is an identity switch. Let $U(G)$ be the set of vertices that are not paired. Does there exist a covered graph with $|U(G)|\\ge 2$?",
+      "title": "Can a covered graph have two or more essential singleton Seidel switches?"
+    },
+    "zh": {
+      "contribution": "形式化逐点检查原图中是否有一条经过该点的边，其两端点组成恒等切换集。覆盖图中没有这种边的顶点恰好需要各自的单点切换。题目要求这样的顶点至少有两个，图的阶数没有上界。",
+      "credit": "Haobo Ma 和 Wenlin Zhang 在《必需的单点塞德尔切换与从任意图出发的构造》第五页提出这个存在性问题。原文将切换同构能否固定指定顶点的问题归于 Gervacio。两位作者的构造可给出恰有一个必需单点的图，九阶以内的枚举没有找到具备两个必需单点的例子。",
+      "motivation": "一个顶点即使能单独作恒等切换，也可能由一条边的两个端点共同切换来覆盖。在同一张覆盖图中，能否有两个不同的顶点都必须依靠各自的单点切换？",
+      "statement": "若 $G$ 的每个顶点 $v$ 都可配对或满足 $\\{v\\}$ 是恒等切换集，就称它为覆盖图。记所有不可配对的顶点组成的集合为 $U(G)$。是否存在满足 $|U(G)|\\ge 2$ 的覆盖图？",
+      "title": "覆盖图能否有至少两个必需的单点塞德尔切换？"
+    }
+  },
+  "repository": "lean4human-staging/L4H-20261225-171855-A02A-CoveredGraphWithTwoEssentialSingletonSeidelSwitches",
+  "review_scope": {
+    "boundary_cases": "An empty vertex set satisfies coverage vacuously but supplies no witnesses. A one-vertex graph has only one essential vertex. On two vertices switching the full pair is trivial, but only an original edge qualifies. In the edgeless case a singleton switch creates an edge and coverage fails.",
+    "correspondence": {
+      "conclusion": "One graph must contain two distinct vertices with no qualifying incident edge. Coverage forces a singleton identity switch at each. More than two such vertices are allowed.",
+      "correspondence": "Relabel the vertices by Fin n and transport sets, adjacency and switching bijections along the labeling. For each tested set, the displayed equivalence says that the permutation takes switched adjacency to original adjacency in both directions. A partner is exactly a neighbor in P, so the two negative partner tests mean membership in U. Conversely the graph on Fin n already supplies a finite vertex set and any two distinct members of U give the required witnesses.",
+      "definitions": "On page 1 a Seidel switch complements exactly the edges across the cut, and an identity switch yields a graph isomorphic to the original. The auxiliary graph P has the original vertices and precisely the original edges whose two endpoints form an identity switch. Its isolated vertices form U.",
+      "hypotheses": "The graph is finite, simple and undirected. Each vertex must have a singleton identity switch or lie on a qualifying edge. The graph may be disconnected, different vertices may use different switches, and these edges need not form a matching.",
+      "reviewer": "site-review-dCgLe-0eSCtcvJUZzABx-rud3qeYjkEjFjelG96G66U",
+      "scope": "The question has no order bound, degree restriction or fixing condition. It does not ask which induced graphs on U can occur, whether a single essential vertex is the only singleton switch, or whether every vertex is a singleton switch.",
+      "source_statement": "The second question following the finite catalogues on page 5 asks first whether a covered graph can have at least two vertices in U. The English and Chinese problem statements isolate this existence question and define U through the absence of an eligible partner."
+    },
+    "dependencies": "The file imports Mathlib and defines a proposition using natural numbers, Fin, SimpleGraph, sets, permutations and logical connectives. It uses no catalogue, degree theorem, search bound or proposed solution.",
+    "domains": "The existential natural number is the order. SimpleGraph on Fin n supplies symmetric irreflexive adjacency. A set describes the switched side of the cut and a permutation is a bijection of the same finite vertex set.",
+    "nonvacuity": "The one-vertex graph realizes the singleton alternative. The complete graph on two vertices realizes the edge alternative and has no unpaired vertex. These cases check the definitions independently of the unresolved existence claim.",
+    "preparer": "site-publication-c8412bb5bf57c2f21e0a9a756500e979973a3591",
+    "reviewer": "site-review-dCgLe-0eSCtcvJUZzABx-rud3qeYjkEjFjelG96G66U",
+    "source_sha256": "0fd2c8080123c9d68d8e609b57200b1dfe61254cc9ff4ddcd9500da591e68ae9",
+    "target_digest": "72fd5d692b2c95bda18b7c8f8bf707b749bd6ac1e93a42bc59282a558ca62e3e"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Haobo Ma",
+      "Wenlin Zhang"
+    ],
+    "locator": "Page 5 of Essential singleton Seidel switches and a construction from arbitrary graphs, final questions after the catalogues, lines 308 to 313.",
+    "path": "README.md",
+    "prior_credit": "Gervacio proposed studying essential singletons and asked about a switching isomorphism fixing a given vertex. Ma and Zhang construct covered graphs with exactly one essential singleton, report enumerations through order nine and ask whether two or more can occur. Their results for restricted degree sets do not decide this general existence question.",
+    "revision": "c8412bb5bf57c2f21e0a9a756500e979973a3591",
+    "sha256": "0fd2c8080123c9d68d8e609b57200b1dfe61254cc9ff4ddcd9500da591e68ae9"
+  },
+  "source_digest": "0fd2c8080123c9d68d8e609b57200b1dfe61254cc9ff4ddcd9500da591e68ae9",
+  "sources": {
+    "README.md": {
+      "sha256": "0fd2c8080123c9d68d8e609b57200b1dfe61254cc9ff4ddcd9500da591e68ae9"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∃ (n : ℕ) (G : SimpleGraph (Fin n)),\n    let iss := fun (S : Set (Fin n)) =>\n      ∃ p : Equiv.Perm (Fin n), ∀ i j : Fin n,\n        G.Adj (p i) (p j) ↔\n          (((i ∈ S ↔ j ∈ S) ∧ G.Adj i j) ∨\n           (¬ (i ∈ S ↔ j ∈ S) ∧ ¬ G.Adj i j))\n    let paired := fun x => ∃ y, G.Adj x y ∧ iss {x, y}\n    (∀ x, iss {x} ∨ paired x) ∧\n    ∃ u v, u ≠ v ∧ ¬ paired u ∧ ¬ paired v\n",
+    "state": "preparing",
+    "target_digest": "72fd5d692b2c95bda18b7c8f8bf707b749bd6ac1e93a42bc59282a558ca62e3e"
+  },
+  "target_id": "proposition"
+}
