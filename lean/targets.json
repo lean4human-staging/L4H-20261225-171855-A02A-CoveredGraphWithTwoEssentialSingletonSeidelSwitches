@@ -9,5 +9,34 @@
   "harness_revision": "2013bfc6f06d0a547d796402183209880f496026",
   "repository": "lean4human-staging/L4H-20261225-171855-A02A-CoveredGraphWithTwoEssentialSingletonSeidelSwitches",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "72fd5d692b2c95bda18b7c8f8bf707b749bd6ac1e93a42bc59282a558ca62e3e",
+      "source": {
+        "revision": "c8412bb5bf57c2f21e0a9a756500e979973a3591",
+        "path": "README.md",
+        "sha256": "0fd2c8080123c9d68d8e609b57200b1dfe61254cc9ff4ddcd9500da591e68ae9",
+        "authors": [
+          "Haobo Ma",
+          "Wenlin Zhang"
+        ],
+        "locator": "Page 5 of Essential singleton Seidel switches and a construction from arbitrary graphs, final questions after the catalogues, lines 308 to 313.",
+        "prior_credit": "Gervacio proposed studying essential singletons and asked about a switching isomorphism fixing a given vertex. Ma and Zhang construct covered graphs with exactly one essential singleton, report enumerations through order nine and ask whether two or more can occur. Their results for restricted degree sets do not decide this general existence question."
+      },
+      "reading": {
+        "en": {
+          "statement": "Call $G$ covered if every vertex $v$ is paired or $\\{v\\}$ is an identity switch. Let $U(G)$ be the set of vertices that are not paired. Does there exist a covered graph with $|U(G)|\\ge 2$?",
+          "title": "Can a covered graph have two or more essential singleton Seidel switches?",
+          "value": "If two vertices cannot be covered by any edge switch, each must rely on its own singleton switch. The question asks whether both constraints can hold in a single covered graph of any finite order."
+        },
+        "zh": {
+          "statement": "若 $G$ 的每个顶点 $v$ 都可配对或满足 $\\{v\\}$ 是恒等切换集，就称它为覆盖图。记所有不可配对的顶点组成的集合为 $U(G)$。是否存在满足 $|U(G)|\\ge 2$ 的覆盖图？",
+          "title": "覆盖图能否有至少两个必需的单点塞德尔切换？",
+          "value": "如果两个顶点都不能由任何边切换覆盖，它们就各自需要单点切换。这个问题考察两种约束能否在同一张有限覆盖图中同时出现。"
+        }
+      }
+    }
+  }
 }
